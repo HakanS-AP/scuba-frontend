@@ -1,0 +1,17 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    // Proxy /api requests to the .NET backend during development.
+    // The frontend calls fetch('/api/...') and Vite forwards it here.
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5054',
+        changeOrigin: true,
+      },
+    },
+  },
+})
